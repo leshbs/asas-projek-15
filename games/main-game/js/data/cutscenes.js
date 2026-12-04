@@ -2,12 +2,12 @@
 // Karakter: nara, ayu, raka, bima (Rizki), sari, dimas, lena, mira (Frau Freya), bestie.
 export const CUTSCENES = {
   intro: {
-    title: 'ARUNA · MALAM', background: null,
+    title: 'PULAU ARUNA · 1998', background: 'aruna-preview',
     lines: [
-      { speaker: 'Narator', text: 'Harga kebutuhan pokok di Aruna meningkat. Warga dan pedagang sama-sama merasakan dampaknya.' },
+      { speaker: 'Narator', text: 'Malam turun di Aruna. Harga kebutuhan pokok melonjak, beberapa kios tutup, dan massa memadati tangga kantor pemerintahan.' },
       { speaker: 'Ayu', portrait: 'ayu', text: 'Uang belanja kami sekarang tidak cukup seperti biasanya.' },
       { speaker: 'Pak Raka', portrait: 'raka', text: 'Biaya pengiriman dan harga dari pemasok juga berubah.' },
-      { speaker: 'Kapten Nara', portrait: 'nara', text: 'Mari kumpulkan datanya, lalu berlayar menuju Bahari untuk mencari jalan bersama.' }
+      { speaker: 'Kapten Nara', portrait: 'nara', text: 'Temui Ayu dan Pak Raka di pasar. Catat harga kebutuhan pokok sebelum kita naik ke Lazarus.' }
     ]
   },
   after1: {
@@ -38,27 +38,6 @@ export const CUTSCENES = {
     lines: [
       { speaker: 'Narator', text: 'Mercusuar kembali menyala. Kapal dapat mendekati dermaga Bahari.' },
       { speaker: 'Kapten Nara', portrait: 'nara', text: 'Setelah bersandar, mari bicarakan kebutuhan warga dan stok barang bersama.' }
-    ]
-  },
-  after6: {
-    title: 'CENDANA · MENJELANG FAJAR', background: null,
-    lines: [
-      { speaker: 'Narator', text: 'Setelah musyawarah di Bahari, kapal melanjutkan perjalanan menuju Cendana.' },
-      { speaker: 'Frau Freya', portrait: 'mira', text: 'Willkommen! Die Karte liegt auf dem Tisch. Peta berada di atas meja.' },
-      { speaker: 'Rizki', portrait: 'bima', text: 'Sekarang kita dapat menghitung jarak dan arah untuk berlayar pulang.' }
-    ]
-  },
-  quest6: {
-    title: 'BAHARI · DERMAGA', background: null,
-    lines: [
-      { speaker: 'Narator', text: 'Kapal bersandar di Bahari. Nara, Ayu, dan Pak Raka turun untuk bermusyawarah.' },
-      { speaker: 'Ayu', portrait: 'ayu', text: 'Kita perlu mendata kebutuhan warga dan memastikan bantuan mencapai mereka.' },
-      { speaker: 'Pak Raka', portrait: 'raka', text: 'Saya bersedia mencatat stok dan memperbarui informasi harga secara terbuka.' },
-      { speaker: 'Kapten Nara', portrait: 'nara', text: 'Mari gunakan mediasi dan catatan bersama agar kesepakatan ini bisa dijalankan.' },
-      { title: 'PERJALANAN · CENDANA', speaker: 'Narator', text: 'Setelah musyawarah, kapal kembali berangkat menuju Cendana.' },
-      { title: 'CENDANA · DERMAGA', speaker: 'Frau Freya', portrait: 'mira', text: 'Willkommen! Die Karte liegt auf dem Tisch. Peta berada di atas meja.' },
-      { speaker: 'Frau Freya', portrait: 'mira', text: 'Ich lege den Kompass auf den Tisch. Saya meletakkan kompas ke atas meja.' },
-      { speaker: 'Narator', text: 'Nara kembali ke kapal. Rizki menunggu di anjungan untuk merencanakan perjalanan pulang.' }
     ]
   },
   outro: {

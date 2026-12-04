@@ -4,18 +4,19 @@ import { IDLE_FRAMES, SHIP_CREW } from '../data/characters.js';
 export default class GameScene extends Phaser.Scene {
   constructor() { super('GameScene'); }
 
-  create() {
+  create({ spawnMarker = 'player_spawn' } = {}) {
     this.finishedQuests = new Set();
     this.confirmedCount = 0;
     this.pendingQuest = null;
     this.lighthouseStage = 'battery';
+    this.islandStage = 'bahari';
     this.finalRequested = false;
     this.questObjects = new Map();
     this.isQuestOpen = false;
     this.statusInitialized = false;
     this.playedCutscenes = new Set();
     this.createStation();
-    this.createPlayer();
+    this.createPlayer(spawnMarker);
     this.createCrew();
     this.createHud();
     this.createQuests();
@@ -59,8 +60,8 @@ export default class GameScene extends Phaser.Scene {
     }});
   }
 
-  createPlayer() {
-    const spawn = this.markers.find((marker) => marker.name === 'player_spawn');
+  createPlayer(spawnMarker) {
+    const spawn = this.markers.find((marker) => marker.name === spawnMarker);
     const x = spawn ? spawn.x + spawn.width / 2 : 736;
     const y = spawn ? spawn.y + spawn.height / 2 : 480;
     this.player = this.physics.add.sprite(x, y, 'character-nara', 0).setCollideWorldBounds(true).setOrigin(.5, 46 / 48).setDepth(y);
@@ -147,6 +148,7 @@ export default class GameScene extends Phaser.Scene {
 
   createQuests() {
     QUESTS.forEach((definition, index) => {
+      if (definition.id === 'quest-1') return;
       const marker = this.markers.find((item) => item.name === definition.marker);
       if (!marker) { console.error(`Titik quest tidak ditemukan: ${definition.marker}`); return; }
       const quest = { ...definition, x: marker.x + marker.width / 2, y: marker.y + marker.height / 2 };
@@ -197,8 +199,11 @@ export default class GameScene extends Phaser.Scene {
       if (distance < 104 && (!nearby || distance < nearby.distance)) nearby = { object, distance };
     }
     this.nearbyQuest = nearby?.object || null;
-    if (this.nearbyQuest) this.message.setText(`Klik atau tekan E: ${this.nearbyQuest.quest.name}`);
-    else this.message.setText('Gunakan WASD / panah. Dekati panel yang menyala lalu klik atau tekan E.');
+    if (this.pendingQuest === 'quest-6') this.message.setText('Peta dan kompas dibawa ke kapal. Menunggu konfirmasi Quest 6…');
+    else if (this.nearbyQuest) this.message.setText(`Klik atau tekan E: ${this.nearbyQuest.quest.name}`);
+    else if (QUESTS[this.confirmedCount]?.id === 'quest-6' && this.islandStage === 'cendana') {
+      this.message.setText('Lazarus sudah tiba di Cendana. Kembali ke titik turun di bagian bawah kapal.');
+    } else this.message.setText('Gunakan WASD / panah. Dekati panel yang menyala lalu klik atau tekan E.');
   }
 
   openNearbyQuest() { if (this.nearbyQuest) this.openQuest(this.nearbyQuest.quest); }
@@ -207,23 +212,14 @@ export default class GameScene extends Phaser.Scene {
     if (this.isQuestOpen || this.dialogue || this.pendingQuest || this.finishedQuests.has(quest.id) || QUESTS[this.confirmedCount]?.id !== quest.id) return;
     const distance = Phaser.Math.Distance.Between(this.player.x, this.player.y, quest.x, quest.y);
     if (distance > 104) { this.showMessage('Terlalu jauh. Dekati objek quest terlebih dahulu.'); return; }
+    if (quest.id === 'quest-6' && this.islandStage === 'return') {
+      this.completeQuest(quest);
+      return;
+    }
     this.isQuestOpen = true;
     this.player.setVelocity(0, 0);
     if (quest.id === 'quest-6') {
-      this.player.anims.stop();
-      this.player.setFrame(IDLE_FRAMES[this.facing]);
-      this.scene.pause();
-      this.scene.launch('BahariScene', {
-        onFinished: () => {
-          this.isQuestOpen = false;
-          this.scene.resume('GameScene');
-          this.completeQuest(quest);
-        },
-        onCancel: () => {
-          this.isQuestOpen = false;
-          this.scene.resume('GameScene');
-        }
-      });
+      this.openIsland(quest);
       return;
     }
     if (quest.id === 'quest-5' && this.lighthouseStage === 'battery') {
@@ -243,6 +239,35 @@ export default class GameScene extends Phaser.Scene {
       return;
     }
     this.scene.launch(quest.id === 'quest-3' ? 'Quest3Scene' : quest.id === 'quest-4' ? 'Quest4Scene' : 'QuestScene', { quest });
+  }
+
+  openIsland(quest) {
+    const stage = this.islandStage;
+    this.player.anims.stop();
+    this.player.setFrame(IDLE_FRAMES[this.facing]);
+    this.scene.pause();
+    const resumeShip = () => {
+      this.isQuestOpen = false;
+      this.scene.resume('GameScene');
+    };
+    this.scene.launch(stage === 'bahari' ? 'BahariScene' : 'CendanaScene', {
+      onFinished: () => {
+        if (!this.isQuestOpen || this.islandStage !== stage) return;
+        resumeShip();
+        if (stage === 'bahari') {
+          this.islandStage = 'cendana';
+          quest.name = 'Lazarus tiba · Turun ke Cendana';
+          this.cameras.main.fadeIn(400);
+        } else {
+          this.islandStage = 'return';
+          quest.name = 'Kirim ulang penyelesaian Quest 6';
+          this.completeQuest(quest);
+        }
+      },
+      onCancel: () => {
+        if (this.isQuestOpen && this.islandStage === stage) resumeShip();
+      }
+    });
   }
 
   finishQuestStage(quest) {
@@ -266,14 +291,22 @@ export default class GameScene extends Phaser.Scene {
   async completeQuest(quest) {
     if (this.pendingQuest || QUESTS[this.confirmedCount]?.id !== quest.id) return;
     this.pendingQuest = quest.id;
+    const timeout = this.time.delayedCall(8000, () => {
+      this.pendingTimeout = null;
+      this.pendingQuest = null;
+      this.showMessage('Belum ada konfirmasi. Coba kirim hasil quest lagi.');
+    });
+    this.pendingTimeout = timeout;
     try {
-      this.pendingTimeout = this.time.delayedCall(8000, () => {
-        this.pendingQuest = null;
-        this.showMessage('Belum ada konfirmasi. Coba quest ini lagi.');
-      });
       await window.LazarusBridge.completeQuest(quest.id);
-      this.showMessage('Menunggu konfirmasi dari Lazarus…');
-    } catch (error) { this.pendingTimeout.remove(); this.pendingQuest = null; this.showMessage(error.message); }
+      if (this.pendingTimeout === timeout) this.showMessage('Menunggu konfirmasi dari Lazarus…');
+    } catch (error) {
+      if (this.pendingTimeout !== timeout) return;
+      timeout.remove();
+      this.pendingTimeout = null;
+      this.pendingQuest = null;
+      this.showMessage(error.message);
+    }
   }
 
   applyStatus(status) {
@@ -284,7 +317,8 @@ export default class GameScene extends Phaser.Scene {
       this.confirmedCount = count;
       if (this.pendingQuest && QUESTS.findIndex((q) => q.id === this.pendingQuest) < count) {
         this.pendingQuest = null;
-        if (this.pendingTimeout) this.pendingTimeout.remove();
+        this.pendingTimeout?.remove();
+        this.pendingTimeout = null;
       }
       QUESTS.forEach((quest, index) => {
         const object = this.questObjects.get(quest.id);
@@ -296,7 +330,7 @@ export default class GameScene extends Phaser.Scene {
         if (done) object.disableInteractive();
       });
       this.progressText.setText(`Quest: ${count}/${QUESTS.length}`);
-      if (this.statusInitialized && count > previousCount && count <= 5 && !this.playedCutscenes.has(count)) {
+      if (this.statusInitialized && count > previousCount && count >= 2 && count <= 5 && !this.playedCutscenes.has(count)) {
         this.playedCutscenes.add(count);
         this.player.setVelocity(0, 0);
         this.player.anims.stop();

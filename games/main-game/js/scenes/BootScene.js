@@ -5,13 +5,18 @@ export default class BootScene extends Phaser.Scene {
 
   preload() {
     const path = 'assets/maps/';
+    this.load.tilemapTiledJSON('aruna-map', `${path}aruna_map.json`);
+    this.load.image('aruna-tileset', `${path}aruna_tileset.png`);
+    this.load.image('aruna-preview', `${path}aruna_preview.png`);
     this.load.tilemapTiledJSON('ship-map', `${path}ship_map.json`);
     this.load.image('ship-tileset', `${path}ship_tileset.png`);
     this.load.image('ship-hull', `${path}hull.png`);
     this.load.image('ship-lighting', `${path}lighting.png`);
     this.load.tilemapTiledJSON('bahari-map', `${path}bahari_map.json`);
     this.load.image('bahari-tileset', `${path}bahari_tileset.png`);
-    this.load.image('bahari-lighting', `${path}bahari_lighting.png`);
+    this.load.image('bahari-preview', `${path}bahari_preview.png`);
+    this.load.tilemapTiledJSON('cendana-map', `${path}cendana_map.json`);
+    this.load.image('cendana-tileset', `${path}cendana_tileset.png`);
     const q4 = 'assets/quest4/';
     for (const name of ['background_engine', 'pipe_straight', 'pipe_elbow', 'pipe_broken', 'pipe_start', 'pipe_exit', 'pipe_wrong_exit', 'dot_idle', 'dot_selected', 'dot_connected', 'dot_blocked', 'water_straight', 'water_elbow', 'pump', 'indicator_ok', 'indicator_warning', 'indicator_error', 'panel_dialog', 'panel_calculation', 'button_normal', 'button_hover', 'button_pressed', 'dimas_neutral', 'dimas_worried', 'dimas_happy']) {
       this.load.image(`q4-${name}`, `${q4}${name}.png`);

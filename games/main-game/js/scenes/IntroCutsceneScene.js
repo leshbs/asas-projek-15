@@ -15,7 +15,9 @@ export default class IntroCutsceneScene extends Phaser.Scene {
     this.started = true;
     try {
       await window.LazarusBridge.startGame();
-      this.scene.start('GameScene');
+      const status = window.LazarusBridge.getStatus();
+      const hasCompletedAruna = status?.sessionId === window.LazarusBridge.sessionId && Number(status.questsCompleted) >= 1;
+      this.scene.start(hasCompletedAruna ? 'GameScene' : 'ArunaScene');
     } catch (error) {
       this.started = false;
       this.add.text(480, 300, 'Gagal memulai sesi. Klik untuk mencoba lagi.\n' + error.message, {

@@ -4,7 +4,7 @@ Dokumen ini adalah aturan bersama untuk membuat quest Phaser yang mudah digabung
 
 ## Status proyek saat ini
 
-**Titik tujuh quest dan urutan dependensi telah disiapkan dalam kode proyek. Pemuat modul dalam kontrak ini belum diterapkan.** Quest 3 sudah mempunyai `Quest3Scene.js` tersendiri; quest lainnya masih memakai panel contoh atau dialog sementara. Integrator perlu membuat pemuat modul seperti bagian **Tugas integrator** di bawah terlebih dahulu. Setelah pemuat itu selesai dan diuji, folder quest yang mengikuti kontrak dapat disalin ke proyek tanpa mengubah kode pusat untuk setiap kiriman. Executable telah dikompilasi dengan tujuh quest.
+**Titik tujuh quest dan urutan dependensi telah disiapkan dalam kode proyek. Pemuat modul dalam kontrak ini belum diterapkan.** Quest 3 sudah mempunyai `Quest3Scene.js` tersendiri; Quest 1 dimainkan di Aruna. Quest 6 memakai scene Bahari dan Cendana. Sebagian quest lain masih memakai panel contoh atau dialog sementara. Integrator perlu membuat pemuat modul seperti bagian **Tugas integrator** di bawah terlebih dahulu. Setelah pemuat itu selesai dan diuji, folder quest yang mengikuti kontrak dapat disalin ke proyek tanpa mengubah kode pusat untuk setiap kiriman. Executable telah dikompilasi dengan tujuh quest.
 
 Nama file, fungsi, parameter dan ID di dokumen ini adalah aturan yang disepakati, bukan fitur yang sudah otomatis tersedia. Phaser yang dipakai proyek adalah 3.80.1.
 
@@ -12,24 +12,24 @@ Nama file, fungsi, parameter dan ID di dokumen ini adalah aturan yang disepakati
 
 | Folder dan ID | Materi dan titik interaksi | Terbuka setelah |
 | --- | --- | --- |
-| `quest-1` | Konflik harga: Aruna; panel `price_analysis` di kapal sebagai lokasi sementara | Mulai sesi |
+| `quest-1` | Konflik harga di Pasar Aruna. Titik analisis `price_analysis` | Mulai sesi |
 | `quest-2` | Gerak kapal: anjungan, `glb_glbb` | Quest 1 |
 | `quest-3` | Krisis awak: ruang kesehatan, `coordinate_system` | Quest 2 |
 | `quest-4` | Saluran pipa: ruang mesin, `fluid` | Quest 3 |
 | `quest-5` | Mercusuar: panel baterai `lewis` di kapal, lalu `radio` untuk memandu Lena di darat | Quest 4 |
-| `quest-6` | Bahari dan Cendana: `ship_repair` di kapal membuka layar pulau dan dialog sementara | Quest 5 |
+| `quest-6` | Bahari dan Cendana: `ship_repair` di kapal menjadi titik turun untuk kedua pulau | Quest 5 |
 | `quest-7` | Navigasi pulang: anjungan, `navigation` | Quest 6 |
 
-Satu orang atau satu kelompok memiliki satu folder. ID harus persis sama dengan `js/data/quests.js` dan `units/uGameSession.pas`. Sistem sesi menerima quest secara berurutan. Titik Q1 dan Q6 di kapal hanya pengganti sementara: map Aruna, Bahari, dan Cendana belum dibuat.
+Satu orang atau satu kelompok memiliki satu folder. ID harus persis sama dengan `js/data/quests.js` dan `units/uGameSession.pas`. Sistem sesi menerima quest secara berurutan.
 
 ### Isi dan dependensi cerita
 
-- Q1: indeks harga dan dialog Ayu serta Pak Raka. Hasil catatan seharusnya dipakai dalam musyawarah Q6.
+- Q1: temui Ayu dan Pak Raka, hitung indeks harga di pasar, dan tunggu konfirmasi sebelum naik ke Lazarus. Catatan menjadi pengantar cerita musyawarah Q6.
 - Q2: GLB/GLBB dan persamaan kuadrat untuk gerak kapal.
 - Q3: tindakan kesehatan, sistem koordinasi, dan informasi Penicillium bersama Sari.
 - Q4: tekanan fluida, susunan pipa, dan pompa bersama Dimas.
 - Q5: tantangan kimia tentang baterai di kapal lebih dahulu, lalu simulasi induksi untuk memandu Lena melalui radio; kedua bagian diperlukan untuk selesai. Pemain tidak datang ke mercusuar.
-- Q6: musyawarah Bahari, diikuti dialog bahasa Jerman di Cendana; kedua bagian diperlukan untuk selesai. Saat ini keduanya adalah dialog placeholder, belum minigame final.
+- Q6: pilihan musyawarah di Bahari dan latihan bahasa Jerman di Cendana. Bawa peta dan kompas kembali ke Lazarus untuk menyelesaikan quest. Lihat [Rancangan Quest 6](QUEST_6_RANCANGAN.md).
 - Q7: aturan sinus dan cosinus untuk menghitung arah pulang.
 
 Status saat ini hanya menyimpan jumlah quest yang selesai, belum menyimpan pilihan atau catatan Q1 untuk diteruskan ke Q6. Oleh karena itu jangan membuat modul anggota bergantung pada data pilihan tersebut sampai integrator menetapkan format dan implementasinya. Ketujuh minigame dan cut scene cerita masih berupa pekerjaan lanjutan.

@@ -4,13 +4,13 @@ Dokumen ini adalah acuan cerita, visual, dan pengalaman bermain untuk seluruh an
 
 ## Status proyek
 
-Game saat ini adalah **prototipe**, bukan cerita lengkap. Map kapal Tiled, karakter sementara, kamera, collision, minimap, dialog, dan tujuh titik quest sudah disiapkan. Quest dibuka berurutan; sebagian besar masih memakai minigame panel dummy. Q5 memiliki dua panel dummy, dan Q6 saat ini berupa dialog placeholder.
+Game saat ini adalah **prototipe**, bukan cerita lengkap. Map kapal Tiled, karakter sementara, kamera, collision, minimap, dialog, dan tujuh titik quest sudah disiapkan. Quest dibuka berurutan; sebagian besar masih memakai minigame panel dummy. Q5 memiliki dua panel dummy. Q6 menggunakan peta Bahari dan Cendana dengan pilihan musyawarah dan dialog bahasa Jerman.
 
-Map dermaga Bahari yang bisa dijelajahi dan interaksi diskusi di pulau adalah **rencana berikutnya**, belum tersedia. Map Aruna dan Cendana juga belum dibuat. Cutscene dan materi pelajaran masih perlu dikembangkan. Pemuat modul untuk kiriman quest dari anggota **belum tersedia**, sehingga folder quest belum bisa langsung dipasang hanya dengan menyalinnya.
+Peta Aruna menjadi lokasi pembuka dan pasar Quest 1. Pemuat modul untuk kiriman quest dari anggota belum tersedia.
 
 ## Konsep cerita
 
-Kapten Nara membawa awak dan warga meninggalkan Pulau Aruna pada malam hari. Lonjakan harga kebutuhan pokok menimbulkan konflik antara warga dan pedagang. Mereka menuju Pulau Bahari untuk mendapatkan bantuan dan bermusyawarah. Di perjalanan, awak menghadapi masalah kesehatan dan kebocoran, sementara mercusuar Bahari padam.
+Cerita dibuka di Pulau Aruna, sebuah latar fiktif yang terinspirasi Indonesia tahun 1998. Setelah mencatat harga kebutuhan pokok di pasar, Kapten Nara membawa awak dan warga naik ke Lazarus pada malam hari. Lonjakan harga kebutuhan pokok menimbulkan konflik antara warga dan pedagang. Mereka menuju Pulau Bahari untuk mendapatkan bantuan dan bermusyawarah. Di perjalanan, awak menghadapi masalah kesehatan dan kebocoran, sementara mercusuar Bahari padam.
 
 Nara dan Dimas menyiapkan baterai cadangan di kapal lalu membantu Lena melalui radio. Setelah mercusuar kembali menyala, kapal dapat berlabuh. Rombongan bermusyawarah di Bahari, melanjutkan perjalanan ke Cendana, lalu menghitung rute pulang. Cerita menekankan kerja sama, pembelajaran, dan penyelesaian konflik dengan dialog.
 
@@ -30,7 +30,7 @@ Nara dan Dimas menyiapkan baterai cadangan di kapal lalu membantu Lena melalui r
 
 Nama file `bima.png` dan `mira.png` tetap dipakai oleh kode; jangan mengubah nama filenya tanpa koordinasi. Panduan cerita juga menyebut **Mira** pada contoh dialog bahasa Jerman, sedangkan tabel tokoh menyebut Frau Freya. Nama final perlu disepakati; sampai itu terjadi, game memakai nama Frau Freya.
 
-Nara memiliki animasi jalan empat arah. NPC kapal saat ini memakai sprite diam dan dialog singkat. Lena dan Frau Freya belum hadir sebagai karakter yang bisa ditemui di map; sprite mereka tersedia untuk cutscene dan pengembangan lokasi.
+Nara memiliki animasi jalan empat arah. NPC kapal memakai sprite diam dan dialog singkat. Frau Freya dapat ditemui di Kartenhaus, sedangkan Lena berkomunikasi lewat radio.
 
 ## Arah visual
 
@@ -57,7 +57,7 @@ Font dialog saat ini memakai `monospace`; panel memakai bentuk kotak dan bingkai
 
 Pemain bergerak dengan WASD atau tombol panah. Dekati titik quest atau NPC lalu tekan `E`; titik quest juga dapat diklik. Titik quest aktif ditampilkan pada map dan minimap. Hanya quest berikutnya yang terbuka; quest yang sudah selesai ditandai selesai.
 
-Cutscene memiliki dialog bergaya visual novel. Klik, Spasi, atau Enter melanjutkan teks. Esc melewati cutscene biasa; pada dialog placeholder Quest 6, Esc membatalkan quest dan kembali ke kapal. Lihat [PANDUAN_CUTSCENE.md](PANDUAN_CUTSCENE.md) untuk lokasi file dialog dan cara mengganti gambar.
+Cutscene memiliki dialog bergaya visual novel. Klik, Spasi, atau Enter melanjutkan teks. Esc melewati cutscene biasa. Quest 6 memakai panel dialog di dalam peta pulau. Lihat [PANDUAN_CUTSCENE.md](PANDUAN_CUTSCENE.md) untuk lokasi file dialog dan cara mengganti gambar.
 
 Sesi dan stopwatch dikelola Lazarus. Stopwatch dimulai setelah cutscene pembuka dan tetap berjalan selama permainan serta cutscene berikutnya. Score final hanya dicatat setelah semua quest selesai. Leaderboard bersama membutuhkan Firebase dan internet; sinkronisasi dapat tertunda ketika koneksi terputus.
 
@@ -65,17 +65,17 @@ Sesi dan stopwatch dikelola Lazarus. Stopwatch dimulai setelah cutscene pembuka 
 
 | ID | Isi dan lokasi cerita | Titik prototipe | Prasyarat |
 | --- | --- | --- | --- |
-| `quest-1` | Konflik harga: pasar dan dermaga Aruna; Ayu dan Pak Raka | `price_analysis` di kapal, sementara | Sesi dimulai |
+| `quest-1` | Konflik harga: pasar dan dermaga Aruna; Ayu dan Pak Raka | `price_analysis` di Pasar Aruna | Sesi dimulai |
 | `quest-2` | GLB, GLBB, dan persamaan kuadrat; Rizki di anjungan | `glb_glbb` | Q1 |
 | `quest-3` | Kesehatan, sistem koordinasi, dan Penicillium; Sari | `coordinate_system` | Q2 |
 | `quest-4` | Fluida, pipa, katup, dan pompa; Dimas | `fluid` | Q3 |
 | `quest-5` | Kimia baterai di kapal, lalu bantu Lena memulihkan generator lewat radio | `lewis` → `radio` | Q4 |
-| `quest-6` | Musyawarah di Bahari, lalu dialog Jerman di Cendana | `ship_repair` membuka dialog placeholder | Q5 |
+| `quest-6` | Musyawarah di Bahari, lalu latihan bahasa Jerman dan pengambilan perlengkapan di Cendana | `ship_repair` di kapal | Q5 |
 | `quest-7` | Aturan sinus dan cosinus untuk navigasi pulang bersama Rizki | `navigation` di ruang peta/anjungan kapal | Q6 |
 
 Di Q5, pemain tidak pergi ke mercusuar. Q5 baru selesai setelah tahap baterai dan tahap radio. Jika halaman dimuat ulang sebelum Q5 selesai, tahap baterai diulang. Secara cerita, catatan konflik Q1 akan membantu musyawarah Q6; mekanisme menyimpan pilihan Q1 belum tersedia dan perlu disepakati serta dibuat oleh integrator.
 
-Rancangan perpindahan Q6: kapal berlabuh → pemain masuk map Bahari → diskusi dengan karakter → perjalanan ke Cendana → dialog → kembali ke kapal untuk Q7. **Map Bahari dan transisi yang dapat dijelajahi belum diimplementasikan.** Saat ini Q6 hanya menjalankan dialog berurutan di layar placeholder, lalu membuka Q7.
+Quest 6 berlangsung di Bahari, Lazarus, lalu Cendana. Kembalinya Nara ke kapal dengan peta dan kompas memicu pengiriman hasil ke Lazarus. Lihat [Rancangan Quest 6](QUEST_6_RANCANGAN.md) untuk alur setiap tahap.
 
 ## Penyerahan aset kepada integrator
 
