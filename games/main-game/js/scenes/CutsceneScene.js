@@ -9,6 +9,8 @@ export default class CutsceneScene extends Phaser.Scene {
     this.onCancel = data.onCancel;
     this.lineIndex = 0;
     this.finished = false;
+    this.typingTimer = null;
+    this.typing = false;
   }
 
   create() {
@@ -26,7 +28,7 @@ export default class CutsceneScene extends Phaser.Scene {
       fontFamily: 'monospace', fontSize: '20px', color: '#f5f5ed', lineSpacing: 7,
       wordWrap: { width: 850, useAdvancedWrap: true }
     });
-    this.add.text(890, 553, 'LANJUT  ▶', { fontFamily: 'monospace', fontSize: '15px', color: '#ffdf94' }).setOrigin(1, .5);
+    this.continueText = this.add.text(890, 553, 'LANJUT  ▶', { fontFamily: 'monospace', fontSize: '15px', color: '#ffdf94' }).setOrigin(1, .5);
     this.add.text(480, 586, `Klik / Spasi / Enter untuk lanjut  ·  Esc untuk ${this.onCancel ? 'batal' : 'lewati'}`, {
       fontFamily: 'monospace', fontSize: '13px', color: '#b9cce5'
     }).setOrigin(.5);
@@ -36,6 +38,7 @@ export default class CutsceneScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-ENTER', this.advance, this);
     this.input.keyboard.on('keydown-ESC', this.handleEscape, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.stopTyping();
       this.input.off('pointerdown', this.advance, this);
       this.input.keyboard.off('keydown-SPACE', this.advance, this);
       this.input.keyboard.off('keydown-ENTER', this.advance, this);
@@ -62,7 +65,7 @@ export default class CutsceneScene extends Phaser.Scene {
     const line = this.story.lines[this.lineIndex];
     if (line.title) this.titleText.setText(line.title);
     this.speakerText.setText(line.speaker || 'Narator');
-    this.dialogText.setText(line.text || '');
+    this.startTyping(line.text || '');
     if (this.portrait) this.portrait.destroy();
     const key = line.portrait && `character-${line.portrait}`;
     if (key && this.textures.exists(key)) {
@@ -70,8 +73,37 @@ export default class CutsceneScene extends Phaser.Scene {
     } else this.portrait = null;
   }
 
-  advance() {
-    if (this.finished) return;
+  startTyping(text) {
+    this.stopTyping();
+    this.fullLine = text;
+    this.characters = Array.from(text);
+    this.visibleCharacters = 0;
+    this.dialogText.setText('');
+    this.typing = this.characters.length > 0;
+    this.continueText.setText(this.typing ? 'TAMPILKAN SEMUA  ▶' : 'LANJUT  ▶');
+    if (!this.typing) return;
+    this.typingTimer = this.time.addEvent({ delay: 35, loop: true, callback: () => {
+      this.visibleCharacters++;
+      this.dialogText.setText(this.characters.slice(0, this.visibleCharacters).join(''));
+      if (this.visibleCharacters >= this.characters.length) this.revealLine();
+    }});
+  }
+
+  stopTyping() {
+    if (this.typingTimer) this.typingTimer.remove();
+    this.typingTimer = null;
+    this.typing = false;
+  }
+
+  revealLine() {
+    this.stopTyping();
+    this.dialogText.setText(this.fullLine);
+    this.continueText.setText('LANJUT  ▶');
+  }
+
+  advance(event) {
+    if (this.finished || event?.repeat) return;
+    if (this.typing) { this.revealLine(); return; }
     this.lineIndex++;
     if (this.lineIndex >= this.story.lines.length) this.finish();
     else this.showLine();
@@ -81,6 +113,7 @@ export default class CutsceneScene extends Phaser.Scene {
     if (!this.onCancel) { this.finish(); return; }
     if (this.finished) return;
     this.finished = true;
+    this.stopTyping();
     const callback = this.onCancel;
     this.scene.stop();
     callback();
@@ -89,6 +122,7 @@ export default class CutsceneScene extends Phaser.Scene {
   finish() {
     if (this.finished) return;
     this.finished = true;
+    this.stopTyping();
     const callback = this.onFinished;
     this.scene.stop();
     if (callback) callback();

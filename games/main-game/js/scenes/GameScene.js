@@ -226,7 +226,23 @@ export default class GameScene extends Phaser.Scene {
       });
       return;
     }
-    this.scene.launch(quest.id === 'quest-3' ? 'Quest3Scene' : 'QuestScene', { quest });
+    if (quest.id === 'quest-5' && this.lighthouseStage === 'battery') {
+      this.scene.pause();
+      this.scene.launch('ChemistryQuestScene', {
+        quest,
+        onFinished: () => {
+          this.isQuestOpen = false;
+          this.scene.resume('GameScene');
+          this.finishQuestStage(quest);
+        },
+        onCancel: () => {
+          this.isQuestOpen = false;
+          this.scene.resume('GameScene');
+        }
+      });
+      return;
+    }
+    this.scene.launch(quest.id === 'quest-3' ? 'Quest3Scene' : quest.id === 'quest-4' ? 'Quest4Scene' : 'QuestScene', { quest });
   }
 
   finishQuestStage(quest) {

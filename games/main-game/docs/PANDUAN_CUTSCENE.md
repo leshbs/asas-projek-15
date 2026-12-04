@@ -1,6 +1,6 @@
 # Panduan cutscene visual novel
 
-Cutscene menggunakan panel dialog bergaya pixel, teks dan potret sementara dari sprite karakter. Klik, tekan Spasi atau Enter untuk lanjut; Esc melewati cutscene. Cerita dan urutan dialog berada di `js/data/cutscenes.js`.
+Cutscene menggunakan panel dialog bergaya pixel, teks dan potret sementara dari sprite karakter. Teks muncul seperti sedang diketik. Klik, Spasi, atau Enter saat teks masih mengetik menampilkan seluruh kalimat; tekan sekali lagi untuk dialog berikutnya. Esc melewati cutscene biasa atau membatalkan scene yang menyediakan pembatalan. Cerita dan urutan dialog berada di `js/data/cutscenes.js`.
 
 ## Titik muncul
 

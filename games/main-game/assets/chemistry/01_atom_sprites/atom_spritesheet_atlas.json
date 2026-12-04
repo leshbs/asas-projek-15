@@ -1,0 +1,103 @@
+{
+ "cell": 48,
+ "cols": 3,
+ "rows": 4,
+ "frames": [
+  {
+   "index": 1,
+   "name": "proton_glow",
+   "x": 0,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "index": 2,
+   "name": "proton_sorotan",
+   "x": 48,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "index": 3,
+   "name": "proton_bayangan",
+   "x": 96,
+   "y": 0,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "index": 4,
+   "name": "proton_aktif",
+   "x": 0,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "index": 5,
+   "name": "neutron_glow",
+   "x": 48,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "index": 6,
+   "name": "neutron_sorotan",
+   "x": 96,
+   "y": 48,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "index": 7,
+   "name": "neutron_bayangan",
+   "x": 0,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "index": 8,
+   "name": "neutron_aktif",
+   "x": 48,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "index": 9,
+   "name": "elektron_glow",
+   "x": 96,
+   "y": 96,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "index": 10,
+   "name": "elektron_sorotan",
+   "x": 0,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "index": 11,
+   "name": "elektron_bergerak",
+   "x": 48,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "index": 12,
+   "name": "elektron_aktif",
+   "x": 96,
+   "y": 144,
+   "w": 48,
+   "h": 48
+  }
+ ]
+}

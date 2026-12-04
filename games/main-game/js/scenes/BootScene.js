@@ -12,6 +12,27 @@ export default class BootScene extends Phaser.Scene {
     this.load.tilemapTiledJSON('bahari-map', `${path}bahari_map.json`);
     this.load.image('bahari-tileset', `${path}bahari_tileset.png`);
     this.load.image('bahari-lighting', `${path}bahari_lighting.png`);
+    const q4 = 'assets/quest4/';
+    for (const name of ['background_engine', 'pipe_straight', 'pipe_elbow', 'pipe_broken', 'pipe_start', 'pipe_exit', 'pipe_wrong_exit', 'dot_idle', 'dot_selected', 'dot_connected', 'dot_blocked', 'water_straight', 'water_elbow', 'pump', 'indicator_ok', 'indicator_warning', 'indicator_error', 'panel_dialog', 'panel_calculation', 'button_normal', 'button_hover', 'button_pressed', 'dimas_neutral', 'dimas_worried', 'dimas_happy']) {
+      this.load.image(`q4-${name}`, `${q4}${name}.png`);
+    }
+    const chemistry = 'assets/chemistry/';
+    this.load.spritesheet('chem-particles', `${chemistry}01_atom_sprites/atom_spritesheet_144x192.png`, { frameWidth: 48, frameHeight: 48 });
+    this.load.image('chem-header', `${chemistry}02_lab_ui/01_header_700x56.png`);
+    this.load.image('chem-atom-canvas', `${chemistry}02_lab_ui/02_atom_canvas_520x310.png`);
+    this.load.image('chem-drawer', `${chemistry}02_lab_ui/03_particle_drawer_210x150.png`);
+    this.load.image('chem-info', `${chemistry}02_lab_ui/06_info_box_520x130.png`);
+    this.load.image('chem-periodic', `${chemistry}04_periodic_table/tabel_periodik_360x330_kosong.png`);
+    this.load.image('chem-blueprint', `${chemistry}05_battery_ui/01_blueprint_canvas_520x300.png`);
+    this.load.image('chem-token-drawer', `${chemistry}05_battery_ui/02_token_drawer_220x145.png`);
+    this.load.image('chem-slot', `${chemistry}05_battery_ui/03_slot_hexagon_56x56.png`);
+    this.load.image('chem-success-panel', `${chemistry}08_mission_success/01_success_panel_620x270.png`);
+    this.load.image('chem-success-splash', `${chemistry}08_mission_success/02_energy_splash_160x160.png`);
+    this.load.image('chem-success-check', `${chemistry}08_mission_success/06_icon_check_big_64x64.png`);
+    this.load.image('chem-cut-lab', `${chemistry}07_cutscenes/cutscene_1_lab_kapal_960x540.png`);
+    this.load.image('chem-cut-atom', `${chemistry}07_cutscenes/cutscene_2_atom_blueprint_960x540.png`);
+    this.load.image('chem-cut-success', `${chemistry}07_cutscenes/cutscene_3_ruang_mesin_960x540.png`);
+    this.load.spritesheet('chem-tokens', `${chemistry}06_element_tokens/tokens_spritesheet_112x672.png`, { frameWidth: 56, frameHeight: 56 });
     const q3 = 'assets/quest3/';
     for (const [key, file] of Object.entries({
       'q3-panel': 'E_ui/panel_quest.png', 'q3-impulse': 'B_saraf/impuls_blok.png',
