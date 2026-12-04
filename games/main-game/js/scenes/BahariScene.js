@@ -18,12 +18,49 @@ export default class BahariScene extends IslandScene {
     this.spoken = new Set();
     this.meetingComplete = false;
     this.createIsland({
-      mapName: 'bahari', title: 'QUEST 6 · MUSYAWARAH DI BAHARI',
-      npcs: BAHARI_NPCS, lighting: 'bahari-lighting'
+      mapName: 'bahari', title: 'QUEST 6 · MUSYAWARAH DI BAHARI', npcs: BAHARI_NPCS
     });
     this.bindZone('meeting_point', () => this.holdMeeting());
     this.bindZone('return_ship', () => this.returnToShip());
     this.updateObjective();
+  }
+
+  createHud(title) {
+    const panel = 0x211931;
+    const border = 0x8c6084;
+    const amber = 0xffc38e;
+    this.add.rectangle(18, 16, 358, 40, panel, .94).setOrigin(0)
+      .setScrollFactor(0).setDepth(2300).setStrokeStyle(2, border);
+    this.add.text(34, 28, title, { fontSize: '16px', fontStyle: 'bold', color: '#ffe4c8' })
+      .setScrollFactor(0).setDepth(2301);
+    this.objective = this.add.text(480, 568, '', {
+      fontSize: '15px', color: '#fff1e7', backgroundColor: '#211931ed', padding: { x: 14, y: 8 }
+    }).setOrigin(.5).setScrollFactor(0).setDepth(2301);
+
+    const minimap = this.add.image(932, 26, 'bahari-preview').setOrigin(1, 0)
+      .setDisplaySize(162, 99).setScrollFactor(0).setDepth(2301);
+    this.add.rectangle(minimap.x + 6, minimap.y - 6, 174, 111, panel, .94).setOrigin(1, 0)
+      .setScrollFactor(0).setDepth(2300).setStrokeStyle(2, border);
+    this.minimapBounds = minimap.getBounds();
+    this.playerDot = this.add.circle(0, 0, 4, 0xb5f1ff).setStrokeStyle(1, panel)
+      .setScrollFactor(0).setDepth(2303);
+
+    this.waypoints = [...BAHARI_NPCS.map(({ id }) => `${id}_dialog`), 'meeting_point', 'return_ship'].map((name) => {
+      const zone = this.object(name);
+      const x = zone.x + zone.width / 2;
+      const y = zone.y + zone.height / 2;
+      const chevron = this.add.triangle(x, y - (name.endsWith('_dialog') ? 68 : 36), 0, 0, 16, 0, 8, 10, amber)
+        .setStrokeStyle(2, panel).setDepth(this.world.height + 1);
+      const pin = this.add.rectangle(0, 0, 7, 7, amber).setAngle(45).setStrokeStyle(1, panel)
+        .setScrollFactor(0).setDepth(2302);
+      this.placeOnMinimap(pin, x, y);
+      return { name, chevron, pin };
+    });
+  }
+
+  placeOnMinimap(marker, x, y) {
+    const bounds = this.minimapBounds;
+    marker.setPosition(bounds.x + x / this.world.width * bounds.width, bounds.y + y / this.world.height * bounds.height);
   }
 
   interactNearby() {
@@ -74,13 +111,23 @@ export default class BahariScene extends IslandScene {
   }
 
   updateObjective() {
+    let targets;
     if (this.spoken.size < BAHARI_NPCS.length) {
-      const names = BAHARI_NPCS.filter(({ id }) => !this.spoken.has(id)).map(({ name }) => name).join(' dan ');
-      this.objective.setText(`Bicara dengan ${names}. Dekati lalu tekan E atau klik.`);
+      const remaining = BAHARI_NPCS.filter(({ id }) => !this.spoken.has(id));
+      targets = remaining.map(({ id }) => `${id}_dialog`);
+      this.objective.setText(`Temui ${remaining.map(({ name }) => name).join(' dan ')} di Plaza Musyawarah. Dekati lalu tekan E.`);
     } else if (!this.meetingComplete) {
-      this.objective.setText('Ke meja musyawarah di tengah dermaga, lalu tekan E atau klik.');
+      targets = ['meeting_point'];
+      this.objective.setText('Ke meja di Plaza Musyawarah, lalu tekan E atau klik.');
     } else {
-      this.objective.setText('Kesepakatan tercatat. Naik ke Lazarus dari dermaga barat daya.');
+      targets = ['return_ship'];
+      this.objective.setText('Kesepakatan tercatat. Kembali ke Lazarus lewat gangway di marina selatan.');
+    }
+    this.placeOnMinimap(this.playerDot, this.player.x, this.player.y);
+    for (const { name, chevron, pin } of this.waypoints) {
+      const active = targets.includes(name);
+      chevron.setVisible(active);
+      pin.setVisible(active);
     }
   }
 }
