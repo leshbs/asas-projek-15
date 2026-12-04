@@ -1,5 +1,5 @@
 export const QUESTS = [
-  { id: 'quest-1', name: 'Konflik Harga di Aruna', marker: 'price_analysis', location: 'Aruna (panel sementara di kapal)', color: 0xffb547 },
+  { id: 'quest-1', name: 'Konflik Harga di Aruna', marker: 'price_analysis', location: 'Pasar Pulau Aruna', color: 0xffb547 },
   { id: 'quest-2', name: 'Atur Gerak Kapal', marker: 'glb_glbb', location: 'Anjungan', color: 0x6fe1ff },
   { id: 'quest-3', name: 'Krisis di Ruang Awak', marker: 'coordinate_system', location: 'Ruang kesehatan', color: 0x92efb0 },
   { id: 'quest-4', name: 'Perbaiki Saluran Pipa', marker: 'fluid', location: 'Ruang mesin', color: 0xffb547 },

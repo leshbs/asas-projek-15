@@ -22,7 +22,7 @@ Map sekarang dimuat dari `assets/maps/ship_map.json` dan tileset serta gambar ka
 
 `createStation()` memuat layer map, pencahayaan dan collision tak terlihat dari Tiled. Pertahankan layer `collision` ketika mengedit map. Layer `front-objects` saat ini selalu digambar di depan pemain; pengurutan per objek berdasarkan posisi Y belum diterapkan untuk tile pada map ini.
 
-Tujuh quest terhubung ke penanda di `js/data/quests.js`. Quest 5 dimulai di `lewis` dan berpindah ke `radio` setelah tahap baterai. Titik untuk Aruna serta awal Bahari/Cendana sementara berada di kapal. Gunakan Tiled untuk menggeser penanda atau mengubah collision, lalu simpan `ship_map.json` di folder aset map.
+Tujuh quest terhubung ke penanda di `js/data/quests.js`. Quest 5 dimulai di `lewis` dan berpindah ke `radio` setelah tahap baterai. Quest 1 memakai layer `interactions` pada `aruna_map.json`. Akses Quest 6 dari kapal memakai `ship_repair`. Gunakan Tiled untuk mengubah penanda atau collision pada peta yang sesuai di folder aset map.
 
 Gunakan aset buatan tim atau aset yang lisensinya mengizinkan penggunaan proyek. Catat sumber, pembuat, dan lisensinya pada `docs/ASSET_CREDITS.md`.
 

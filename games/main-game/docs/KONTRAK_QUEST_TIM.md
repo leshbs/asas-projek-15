@@ -4,7 +4,7 @@ Dokumen ini adalah aturan bersama untuk membuat quest Phaser yang mudah digabung
 
 ## Status proyek saat ini
 
-**Titik tujuh quest dan urutan dependensi telah disiapkan dalam kode proyek. Pemuat modul dalam kontrak ini belum diterapkan.** Quest 3 sudah mempunyai `Quest3Scene.js` tersendiri; Quest 6 memakai scene Bahari dan Cendana. Sebagian quest lain masih memakai panel contoh atau dialog sementara. Integrator perlu membuat pemuat modul seperti bagian **Tugas integrator** di bawah terlebih dahulu. Setelah pemuat itu selesai dan diuji, folder quest yang mengikuti kontrak dapat disalin ke proyek tanpa mengubah kode pusat untuk setiap kiriman. Executable telah dikompilasi dengan tujuh quest.
+**Titik tujuh quest dan urutan dependensi telah disiapkan dalam kode proyek. Pemuat modul dalam kontrak ini belum diterapkan.** Quest 3 sudah mempunyai `Quest3Scene.js` tersendiri; Quest 1 dimainkan di Aruna. Quest 6 memakai scene Bahari dan Cendana. Sebagian quest lain masih memakai panel contoh atau dialog sementara. Integrator perlu membuat pemuat modul seperti bagian **Tugas integrator** di bawah terlebih dahulu. Setelah pemuat itu selesai dan diuji, folder quest yang mengikuti kontrak dapat disalin ke proyek tanpa mengubah kode pusat untuk setiap kiriman. Executable telah dikompilasi dengan tujuh quest.
 
 Nama file, fungsi, parameter dan ID di dokumen ini adalah aturan yang disepakati, bukan fitur yang sudah otomatis tersedia. Phaser yang dipakai proyek adalah 3.80.1.
 
@@ -12,7 +12,7 @@ Nama file, fungsi, parameter dan ID di dokumen ini adalah aturan yang disepakati
 
 | Folder dan ID | Materi dan titik interaksi | Terbuka setelah |
 | --- | --- | --- |
-| `quest-1` | Konflik harga: Aruna; panel `price_analysis` di kapal sebagai lokasi sementara | Mulai sesi |
+| `quest-1` | Konflik harga di Pasar Aruna. Titik analisis `price_analysis` | Mulai sesi |
 | `quest-2` | Gerak kapal: anjungan, `glb_glbb` | Quest 1 |
 | `quest-3` | Krisis awak: ruang kesehatan, `coordinate_system` | Quest 2 |
 | `quest-4` | Saluran pipa: ruang mesin, `fluid` | Quest 3 |
@@ -20,11 +20,11 @@ Nama file, fungsi, parameter dan ID di dokumen ini adalah aturan yang disepakati
 | `quest-6` | Bahari dan Cendana: `ship_repair` di kapal menjadi titik turun untuk kedua pulau | Quest 5 |
 | `quest-7` | Navigasi pulang: anjungan, `navigation` | Quest 6 |
 
-Satu orang atau satu kelompok memiliki satu folder. ID harus persis sama dengan `js/data/quests.js` dan `units/uGameSession.pas`. Sistem sesi menerima quest secara berurutan. Titik Q1 di kapal menjadi pengganti sementara sampai map Aruna tersedia.
+Satu orang atau satu kelompok memiliki satu folder. ID harus persis sama dengan `js/data/quests.js` dan `units/uGameSession.pas`. Sistem sesi menerima quest secara berurutan.
 
 ### Isi dan dependensi cerita
 
-- Q1: indeks harga dan dialog Ayu serta Pak Raka. Hasil catatan seharusnya dipakai dalam musyawarah Q6.
+- Q1: temui Ayu dan Pak Raka, hitung indeks harga di pasar, dan tunggu konfirmasi sebelum naik ke Lazarus. Catatan menjadi pengantar cerita musyawarah Q6.
 - Q2: GLB/GLBB dan persamaan kuadrat untuk gerak kapal.
 - Q3: tindakan kesehatan, sistem koordinasi, dan informasi Penicillium bersama Sari.
 - Q4: tekanan fluida, susunan pipa, dan pompa bersama Dimas.

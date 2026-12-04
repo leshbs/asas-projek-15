@@ -6,8 +6,8 @@ Cutscene menggunakan panel dialog bergaya pixel, teks dan potret sementara dari 
 
 | ID | Muncul |
 | --- | --- |
-| `intro` | Sebelum permainan; stopwatch dimulai setelah cutscene selesai. |
-| `after1` | Setelah quest 1 dikonfirmasi: kapal berangkat. |
+| `intro` | Menggunakan peta Aruna sebagai latar. Stopwatch dimulai setelah pembuka selesai, lalu sesi baru dimulai di pasar Aruna. |
+| `after1` | Saat pemain naik ke Lazarus dari dermaga Aruna setelah Quest 1 dikonfirmasi. |
 | `after2` | Setelah quest 2: Sari memanggil Nara. |
 | `after3` | Setelah quest 3: alarm kebocoran. |
 | `after4` | Setelah quest 4: mercusuar padam dan Lena menghubungi kapal. |

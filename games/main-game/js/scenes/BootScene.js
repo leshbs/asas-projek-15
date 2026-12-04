@@ -5,6 +5,9 @@ export default class BootScene extends Phaser.Scene {
 
   preload() {
     const path = 'assets/maps/';
+    this.load.tilemapTiledJSON('aruna-map', `${path}aruna_map.json`);
+    this.load.image('aruna-tileset', `${path}aruna_tileset.png`);
+    this.load.image('aruna-preview', `${path}aruna_preview.png`);
     this.load.tilemapTiledJSON('ship-map', `${path}ship_map.json`);
     this.load.image('ship-tileset', `${path}ship_tileset.png`);
     this.load.image('ship-hull', `${path}hull.png`);

@@ -4,7 +4,7 @@ import { IDLE_FRAMES, SHIP_CREW } from '../data/characters.js';
 export default class GameScene extends Phaser.Scene {
   constructor() { super('GameScene'); }
 
-  create() {
+  create({ spawnMarker = 'player_spawn' } = {}) {
     this.finishedQuests = new Set();
     this.confirmedCount = 0;
     this.pendingQuest = null;
@@ -16,7 +16,7 @@ export default class GameScene extends Phaser.Scene {
     this.statusInitialized = false;
     this.playedCutscenes = new Set();
     this.createStation();
-    this.createPlayer();
+    this.createPlayer(spawnMarker);
     this.createCrew();
     this.createHud();
     this.createQuests();
@@ -60,8 +60,8 @@ export default class GameScene extends Phaser.Scene {
     }});
   }
 
-  createPlayer() {
-    const spawn = this.markers.find((marker) => marker.name === 'player_spawn');
+  createPlayer(spawnMarker) {
+    const spawn = this.markers.find((marker) => marker.name === spawnMarker);
     const x = spawn ? spawn.x + spawn.width / 2 : 736;
     const y = spawn ? spawn.y + spawn.height / 2 : 480;
     this.player = this.physics.add.sprite(x, y, 'character-nara', 0).setCollideWorldBounds(true).setOrigin(.5, 46 / 48).setDepth(y);
@@ -148,6 +148,7 @@ export default class GameScene extends Phaser.Scene {
 
   createQuests() {
     QUESTS.forEach((definition, index) => {
+      if (definition.id === 'quest-1') return;
       const marker = this.markers.find((item) => item.name === definition.marker);
       if (!marker) { console.error(`Titik quest tidak ditemukan: ${definition.marker}`); return; }
       const quest = { ...definition, x: marker.x + marker.width / 2, y: marker.y + marker.height / 2 };
@@ -313,7 +314,7 @@ export default class GameScene extends Phaser.Scene {
         if (done) object.disableInteractive();
       });
       this.progressText.setText(`Quest: ${count}/${QUESTS.length}`);
-      if (this.statusInitialized && count > previousCount && count <= 5 && !this.playedCutscenes.has(count)) {
+      if (this.statusInitialized && count > previousCount && count >= 2 && count <= 5 && !this.playedCutscenes.has(count)) {
         this.playedCutscenes.add(count);
         this.player.setVelocity(0, 0);
         this.player.anims.stop();

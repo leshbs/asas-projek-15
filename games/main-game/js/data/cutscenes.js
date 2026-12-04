@@ -2,12 +2,12 @@
 // Karakter: nara, ayu, raka, bima (Rizki), sari, dimas, lena, mira (Frau Freya), bestie.
 export const CUTSCENES = {
   intro: {
-    title: 'ARUNA · MALAM', background: null,
+    title: 'PULAU ARUNA · 1998', background: 'aruna-preview',
     lines: [
-      { speaker: 'Narator', text: 'Harga kebutuhan pokok di Aruna meningkat. Warga dan pedagang sama-sama merasakan dampaknya.' },
+      { speaker: 'Narator', text: 'Malam turun di Aruna. Harga kebutuhan pokok melonjak, beberapa kios tutup, dan massa memadati tangga kantor pemerintahan.' },
       { speaker: 'Ayu', portrait: 'ayu', text: 'Uang belanja kami sekarang tidak cukup seperti biasanya.' },
       { speaker: 'Pak Raka', portrait: 'raka', text: 'Biaya pengiriman dan harga dari pemasok juga berubah.' },
-      { speaker: 'Kapten Nara', portrait: 'nara', text: 'Mari kumpulkan datanya, lalu berlayar menuju Bahari untuk mencari jalan bersama.' }
+      { speaker: 'Kapten Nara', portrait: 'nara', text: 'Temui Ayu dan Pak Raka di pasar. Catat harga kebutuhan pokok sebelum kita naik ke Lazarus.' }
     ]
   },
   after1: {

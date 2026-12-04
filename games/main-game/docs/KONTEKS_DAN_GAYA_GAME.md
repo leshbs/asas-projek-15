@@ -6,11 +6,11 @@ Dokumen ini adalah acuan cerita, visual, dan pengalaman bermain untuk seluruh an
 
 Game saat ini adalah **prototipe**, bukan cerita lengkap. Map kapal Tiled, karakter sementara, kamera, collision, minimap, dialog, dan tujuh titik quest sudah disiapkan. Quest dibuka berurutan; sebagian besar masih memakai minigame panel dummy. Q5 memiliki dua panel dummy. Q6 menggunakan peta Bahari dan Cendana dengan pilihan musyawarah dan dialog bahasa Jerman.
 
-Map Aruna belum dibuat. Pemuat modul untuk kiriman quest dari anggota belum tersedia.
+Peta Aruna menjadi lokasi pembuka dan pasar Quest 1. Pemuat modul untuk kiriman quest dari anggota belum tersedia.
 
 ## Konsep cerita
 
-Kapten Nara membawa awak dan warga meninggalkan Pulau Aruna pada malam hari. Lonjakan harga kebutuhan pokok menimbulkan konflik antara warga dan pedagang. Mereka menuju Pulau Bahari untuk mendapatkan bantuan dan bermusyawarah. Di perjalanan, awak menghadapi masalah kesehatan dan kebocoran, sementara mercusuar Bahari padam.
+Cerita dibuka di Pulau Aruna, sebuah latar fiktif yang terinspirasi Indonesia tahun 1998. Setelah mencatat harga kebutuhan pokok di pasar, Kapten Nara membawa awak dan warga naik ke Lazarus pada malam hari. Lonjakan harga kebutuhan pokok menimbulkan konflik antara warga dan pedagang. Mereka menuju Pulau Bahari untuk mendapatkan bantuan dan bermusyawarah. Di perjalanan, awak menghadapi masalah kesehatan dan kebocoran, sementara mercusuar Bahari padam.
 
 Nara dan Dimas menyiapkan baterai cadangan di kapal lalu membantu Lena melalui radio. Setelah mercusuar kembali menyala, kapal dapat berlabuh. Rombongan bermusyawarah di Bahari, melanjutkan perjalanan ke Cendana, lalu menghitung rute pulang. Cerita menekankan kerja sama, pembelajaran, dan penyelesaian konflik dengan dialog.
 
@@ -65,7 +65,7 @@ Sesi dan stopwatch dikelola Lazarus. Stopwatch dimulai setelah cutscene pembuka 
 
 | ID | Isi dan lokasi cerita | Titik prototipe | Prasyarat |
 | --- | --- | --- | --- |
-| `quest-1` | Konflik harga: pasar dan dermaga Aruna; Ayu dan Pak Raka | `price_analysis` di kapal, sementara | Sesi dimulai |
+| `quest-1` | Konflik harga: pasar dan dermaga Aruna; Ayu dan Pak Raka | `price_analysis` di Pasar Aruna | Sesi dimulai |
 | `quest-2` | GLB, GLBB, dan persamaan kuadrat; Rizki di anjungan | `glb_glbb` | Q1 |
 | `quest-3` | Kesehatan, sistem koordinasi, dan Penicillium; Sari | `coordinate_system` | Q2 |
 | `quest-4` | Fluida, pipa, katup, dan pompa; Dimas | `fluid` | Q3 |
