@@ -5,6 +5,7 @@ import QuestScene from './scenes/QuestScene.js';
 import OutroCutsceneScene from './scenes/OutroCutsceneScene.js';
 import CutsceneScene from './scenes/CutsceneScene.js';
 import BahariScene from './scenes/BahariScene.js';
+import CendanaScene from './scenes/CendanaScene.js';
 import Quest3Scene from './scenes/Quest3Scene.js';
 import '../bridge.js';
 
@@ -17,7 +18,7 @@ const config = {
   pixelArt: true,
   physics: { default: 'arcade', arcade: { debug: false } },
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [BootScene, IntroCutsceneScene, GameScene, QuestScene, OutroCutsceneScene, CutsceneScene, BahariScene, Quest3Scene]
+  scene: [BootScene, IntroCutsceneScene, GameScene, QuestScene, OutroCutsceneScene, CutsceneScene, BahariScene, CendanaScene, Quest3Scene]
 };
 
 new Phaser.Game(config);

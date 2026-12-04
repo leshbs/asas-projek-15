@@ -12,14 +12,13 @@ Cutscene menggunakan panel dialog bergaya pixel, teks dan potret sementara dari 
 | `after3` | Setelah quest 3: alarm kebocoran. |
 | `after4` | Setelah quest 4: mercusuar padam dan Lena menghubungi kapal. |
 | `after5` | Setelah quest 5: kapal menuju Bahari. |
-| `quest6` | Saat quest 6 dibuka: Bahari, musyawarah, perjalanan ke Cendana, dan kembali ke kapal. |
 | `outro` | Setelah quest 7 dan penyelesaian sesi dikonfirmasi. |
 
 Quest masih minigame dummy. Teks cutscene juga contoh yang dapat diedit. Waktu cutscene di tengah permainan ikut dihitung stopwatch; waktu pembuka tidak dihitung. Cutscene tengah ditampilkan ketika status quest berikutnya dikonfirmasi Lazarus, bukan ketika permintaan baru masuk antrean.
 
 Quest 5 memiliki dua tahap contoh: panel kimia `lewis` di kapal, kemudian radio `radio` untuk memandu Lena di darat. Quest 5 baru dikirim selesai setelah kedua panel selesai. Jika halaman game dimuat ulang sebelum selesai, tahap baterai harus diulang. Sesi dan stopwatch Lazarus tetap berjalan.
 
-Quest 6 menampilkan lokasi pulau sebagai latar placeholder dan dialog, bukan peta pulau yang dapat dijelajahi. Selesaikan seluruh dialog untuk mengirim hasil Quest 6; Esc membatalkan dan kembali ke kapal tanpa menyelesaikan quest. Keputusan dan hasil Quest 1 belum diteruskan ke musyawarah; isi pembelajaran final masih harus dibuat.
+Quest 6 menggunakan interaksi langsung pada peta Bahari dan Cendana. Lihat [Rancangan Quest 6](QUEST_6_RANCANGAN.md) untuk dialog, transisi, dan syarat penyelesaian.
 
 ## Mengubah teks dan potret
 

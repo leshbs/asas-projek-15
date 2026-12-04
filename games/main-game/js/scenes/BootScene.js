@@ -12,6 +12,8 @@ export default class BootScene extends Phaser.Scene {
     this.load.tilemapTiledJSON('bahari-map', `${path}bahari_map.json`);
     this.load.image('bahari-tileset', `${path}bahari_tileset.png`);
     this.load.image('bahari-lighting', `${path}bahari_lighting.png`);
+    this.load.tilemapTiledJSON('cendana-map', `${path}cendana_map.json`);
+    this.load.image('cendana-tileset', `${path}cendana_tileset.png`);
     const q3 = 'assets/quest3/';
     for (const [key, file] of Object.entries({
       'q3-panel': 'E_ui/panel_quest.png', 'q3-impulse': 'B_saraf/impuls_blok.png',
