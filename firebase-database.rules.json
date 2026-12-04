@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "sessions": {
+      ".read": true,
+      "$uid": {
+        "$session": {
+          ".write": "auth != null && auth.uid === $uid && newData.exists()",
+          ".validate": "newData.hasChildren(['playerName', 'questsCompleted', 'totalQuests', 'status', 'elapsedMilliseconds']) && newData.child('questsCompleted').val() <= newData.child('totalQuests').val() && (newData.child('status').val() !== 'completed' || newData.child('questsCompleted').val() === newData.child('totalQuests').val())",
+          "playerName": { ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 20" },
+          "questsCompleted": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000" },
+          "totalQuests": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 1000" },
+          "status": { ".validate": "newData.val() === 'playing' || newData.val() === 'completed' || newData.val() === 'cancelled'" },
+          "elapsedMilliseconds": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}

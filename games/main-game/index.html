@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Across the Sea</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #080c19; color: #f4f7ff; font-family: "Segoe UI", sans-serif; display: grid; place-items: center; }
+    #game-shell { width: min(100vw, 1100px); padding: 12px; }
+    #game { border: 3px solid #40527b; box-shadow: 0 0 38px #4068af66; }
+    #loading { text-align: center; color: #afc4ff; margin-top: 10px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main id="game-shell">
+    <div id="game" aria-label="Game quest stasiun orbit"></div>
+    <p id="loading">Memuat game dan menghubungkan sesi…</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
