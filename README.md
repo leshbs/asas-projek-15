@@ -1,6 +1,6 @@
 # Proyek Lazarus: satu game quest
 
-Buka `project_asas15.lpi` di Lazarus. Folder ini adalah salinan sumber terpisah; executable lama tidak disalin. `games/main-game/index.html` adalah template game Phaser top down yang dapat dimainkan.
+Buka `project_asas15.lpi` di Lazarus. Repositori menyertakan `project_asas15_v2.exe` untuk Windows x86-64. `games/main-game/index.html` adalah halaman game Phaser top-down.
 
 Game berisi cut scene awal dan akhir, pemain yang bergerak dengan WASD atau tombol panah, dan tujuh titik quest yang terbuka berurutan. Quest 3 memiliki minigame tersendiri; quest lainnya masih menggunakan panel contoh atau dialog sementara. ID `quest-1` sampai `quest-7` sama dengan yang ada di `units/uGameSession.pas`.
 
@@ -17,6 +17,13 @@ Game Phaser menggunakan Firebase SDK melalui internet dan menyinkronkan status t
 Game Phaser menyimpan perubahan yang sudah diterima dari Lazarus dalam antrean localStorage browser dan mencoba mengirim ulang saat game dibuka kembali. Setelah semua quest, game mengirim penyelesaian otomatis dan menampilkan cut scene akhir setelah status final diterima. Saat offline, game menampilkan status sinkronisasi tertunda.
 
 Antrean ini hanya bertahan dalam browser, profil, dan alamat localhost (termasuk port) yang sama. Menghapus data browser atau berganti port dapat membuat antrean lama tidak terlihat. Akun anonim yang terikat pada antrean harus tetap ada agar dapat mengirim catatan miliknya. Status terakhir yang diterbitkan Lazarus dipertahankan setelah keluar sesi agar browser dapat menangkap pembatalan atau penyelesaian, tetapi sesi baru dapat menggantikannya. Jika browser ditutup sebelum menerima status terakhir dari Lazarus, perubahan itu belum masuk antrean. Ini belum merupakan sinkronisasi latar belakang saat browser tertutup. Firebase tidak memverifikasi kebenaran skor.
+
+## Kompatibilitas Linux lintas distribusi
+
+Catatan ini berlaku untuk semua distribusi Linux, termasuk Debian, Ubuntu, Fedora, Arch Linux, dan openSUSE. Dukungan launcher dan game browser bergantung pada komponen yang berbeda.
+
+- **Launcher Lazarus.** Build native di semua distro Linux masih memerlukan penggantian unit `Windows` dan `WinInet` di `units/uLeaderboard.pas` serta pemanggilan `ShowWindow` dan `SetForegroundWindow` di `units/uLevelSelect.pas`.
+- **Game Phaser.** Kebutuhannya sama di setiap distro, yaitu browser yang mendukung JavaScript modules dan Canvas atau WebGL, serta akses ke server sesi Lazarus untuk progres, stopwatch, dan skor lokal. Pengujian di Chromium pada Linux mencakup alur Aruna hingga Quest 2 dan Quest 6 dengan respons server simulasi. Kompatibilitas per distro belum diverifikasi.
 
 ## Pengujian
 
